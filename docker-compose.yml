@@ -1,0 +1,33 @@
+services:
+  # --- PostgreSQL database ---
+  db:
+    image: postgres:16-alpine
+    container_name: chatapi_db
+    environment:
+      POSTGRES_USER: chatapi
+      POSTGRES_PASSWORD: chatapi_secret
+      POSTGRES_DB: chatapi
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chatapi"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # --- Your FastAPI app ---
+  api:
+    build: .
+    container_name: chatapi_api
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://chatapi:chatapi_secret@db:5432/chatapi
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

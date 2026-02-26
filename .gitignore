@@ -1,0 +1,12 @@
+# Virtual environment — huge folder, everyone installs their own
+venv/
+
+# Environment variables — contains passwords, never push this
+.env
+
+# Python cache files — auto-generated junk
+__pycache__/
+*.pyc
+
+# macOS system file
+.DS_Store
